@@ -39,11 +39,16 @@ spatial = [
     "osbng>=0.5.1",
     "pyproj>=3.7.1",
 ]
+# stac-geoparquet is deliberately excluded: every release up to 0.9.0 depends on orjson, which has
+# unpatched security vulnerabilities (CVE-2026-111182, -111186, -111189, -120505, -120506).
+# Restore it, pinned to the first orjson-free release, once this is merged and published:
+# https://github.com/stac-utils/stac-geoparquet/pull/222
 stac = [
     "pystac>=1.13.0",
-    "stac-geoparquet>=0.7.0",
     "defusedxml>=0.7.1",
     "pyarrow>=20.0.0",
+    "shapely>=2.1.0",
+    "pyproj>=3.7.1",
 ]
 local = ["rioxarray>=0.19.0", "xarray>=2024.1.0", "dask[complete]>=2025.1.0"]
 cog = ["rio-cogeo>=7.0.1", "rasterio>=1.4.3"]

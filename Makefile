@@ -19,7 +19,7 @@ install-spatial: ## Install spatial extras (rasterio, geopandas, shapely, osbng,
 install-cog: ## Install COG conversion extras (rio-cogeo, rasterio)
 	uv pip install -e ".[cog]"
 
-install-stac: ## Install STAC extras (pystac, stac-geoparquet, defusedxml)
+install-stac: ## Install STAC extras (pystac, defusedxml, shapely, pyproj)
 	uv pip install -e ".[stac]"
 
 install-models: ## Install model extras (torch, torchvision, torchgeo) — local dev only
