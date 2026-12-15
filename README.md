@@ -91,7 +91,7 @@ initial development, so they are included as optional extras.
 |-------|----------|
 | `[spatial]` | Metadata extraction, chipping, spatial operations |
 | `[cog]` | GeoTIFF → COG conversion |
-| `[stac]` | STAC catalog + STAC GeoParquet generation |
+| `[stac]` | STAC item building and XML metadata (catalog/GeoParquet generation [temporarily unavailable](https://github.com/stac-utils/stac-geoparquet/pull/222)) |
 | `[models]` | PyTorch models (local dev only, possibly conflicts with Databricks runtimes) |
 | `[all]` | Everything above |
 

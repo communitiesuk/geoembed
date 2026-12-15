@@ -132,6 +132,14 @@ spark.sql(f"""
 
 Generates a STAC Catalog + GeoParquet 1.1 index for spatial discovery.
 
+!!! warning "Temporarily unavailable"
+    `generate_stac_catalog()` currently raises an `ImportError`. It needs `stac-geoparquet`, which
+    has been removed because its releases depend on `orjson`, which has unpatched security
+    vulnerabilities. It will be restored once an
+    [orjson-free release](https://github.com/stac-utils/stac-geoparquet/pull/222) is published.
+    Do not install `stac-geoparquet` manually to work around this. This stage is optional: the
+    rest of the pipeline is unaffected.
+
 ```python
 from geoembed.metadata.stac_catalog import (
     StacCatalogConfig,
