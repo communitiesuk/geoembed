@@ -31,7 +31,7 @@ dbutils.library.restartPython()
 |-------|----------|----------|
 | `[spatial]` | rasterio, geopandas, shapely, osbng, pyproj | Metadata extraction, chipping, spatial ops |
 | `[cog]` | rio-cogeo, rasterio | COG conversion |
-| `[stac]` | pystac, stac-geoparquet, defusedxml, pyarrow | STAC catalog generation |
+| `[stac]` | pystac, defusedxml, pyarrow, shapely, pyproj | STAC item building, XML metadata (catalog generation temporarily unavailable) |
 | `[models]` | torch, torchvision, torchgeo | Embedding models (local dev only) |
 | `[all]` | All of the above | Full local development |
 

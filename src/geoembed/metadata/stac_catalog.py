@@ -18,7 +18,6 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pystac
-from stac_geoparquet.arrow import parse_stac_items_to_arrow
 
 
 @dataclass(frozen=True)
@@ -280,6 +279,10 @@ def generate_stac_catalog(
     - STAC JSON catalog hierarchy (catalog.json, collection.json)
     - GeoParquet 1.1 file with bbox.covering metadata
 
+    Temporarily unavailable: this needs stac-geoparquet, which is not installed by the
+    ``stac`` extra while its releases depend on orjson (unpatched vulnerabilities).
+    See https://github.com/stac-utils/stac-geoparquet/pull/222.
+
     Args:
         item_dicts: List of STAC item dictionaries.
         config: Catalog configuration.
@@ -288,7 +291,22 @@ def generate_stac_catalog(
 
     Returns:
         Path to the generated GeoParquet file.
+
+    Raises:
+        ImportError: If stac-geoparquet is not installed.
     """
+    # Imported before anything is written, so a missing dependency leaves no partial catalog.
+    try:
+        from stac_geoparquet.arrow import parse_stac_items_to_arrow
+    except ImportError as err:
+        msg = (
+            "generate_stac_catalog() is temporarily unavailable: stac-geoparquet has been removed "
+            "from geoembed because its releases depend on orjson, which has unpatched security "
+            "vulnerabilities. It will be restored once an orjson-free release is published: "
+            "https://github.com/stac-utils/stac-geoparquet/pull/222"
+        )
+        raise ImportError(msg) from err
+
     catalog = pystac.Catalog(
         id=config.catalog_id,
         title=config.catalog_title,
